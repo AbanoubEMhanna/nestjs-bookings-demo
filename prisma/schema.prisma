@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  confirmed
+  cancelled
+}
+
+// The overlap and time-order rules live in the migration: Prisma's schema cannot express them.
+model Booking {
+  id           String        @id @default(uuid()) @db.Uuid
+  room         String
+  customerName String        @map("customer_name")
+  startsAt     DateTime      @map("starts_at") @db.Timestamptz(3)
+  endsAt       DateTime      @map("ends_at") @db.Timestamptz(3)
+  status       BookingStatus @default(confirmed)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([startsAt])
+  @@map("bookings")
+}
