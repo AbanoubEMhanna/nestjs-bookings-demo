@@ -2,6 +2,20 @@
 
 One NestJS module on PostgreSQL: a `bookings` table, five endpoints, a migration, validation, Swagger docs and tests. Two confirmed bookings of the same room can never overlap, even when the requests arrive at the same moment, because a PostgreSQL exclusion constraint enforces it.
 
+![Swagger page listing the five booking endpoints](docs/endpoints.png)
+
+## What it does
+
+A valid request creates the booking and returns `201`:
+
+![Response 201 with the new booking for Room A from 10:00 to 11:00](docs/booking-created.png)
+
+Sending the same request again returns `409`, because the room is taken at that time:
+
+![Response 409 with the message "This room is already booked at that time"](docs/overlap-refused.png)
+
+The screenshots are from a local run on port 3200 with made-up data.
+
 ## Run it
 
 ```bash
